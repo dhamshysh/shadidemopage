@@ -1,2 +1,2 @@
 # shadidemopage
-Recreated an Amazon e-commerce product page from scratch using strictly semantic HTML  and pure CSS, implementing custom SVG icons, interactive gallery switching, a 3x3 magnifying zoom flyout, and a responsive three-column layout across three modular stylesheets.
+This project is a recreation of an Amazon product page built entirely with semantic HTML5 and modular CSS3.                   All interactive features—including thumbnail image switching on hover and click, a 3x3 grid hover zoom lens with a side flyout preview, and a smooth sticky search bar—are powered purely by modern CSS selectors, Grid, and Flexbox, alongside custom inline SVGs for icons and logos.
