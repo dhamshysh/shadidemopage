@@ -1,0 +1,395 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  container-type: scroll-state;
+}
+
+body {
+  font-family: "Amazon Ember", Arial, sans-serif;
+  background-color: #ffffff;
+  color: #0F1111;
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: #007185;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #C7511F;
+  text-decoration: underline;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ================= HEADER (SCROLLS AWAY AFTER ITS ZONE, RETURNS ON SCROLL UP) ================= */
+.amazon-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  color: #ffffff;
+  translate: 0 0;
+  transition: translate 0.25s ease;
+  will-change: translate;
+}
+
+/* Hide after scrolling past the header zone (scrolling down) */
+@container scroll-state(scrolled: bottom) {
+  .amazon-header:not(:focus-within) {
+    translate: 0 -100%;
+    transition-delay: 0.12s;
+  }
+}
+
+/* Reappear immediately when scrolling up */
+@container scroll-state(scrolled: top) {
+  .amazon-header {
+    translate: 0 0;
+    transition-delay: 0s;
+  }
+}
+
+.nav-belt {
+  background-color: #00453e;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 11px 0 15px;
+  gap: 8px;
+}
+
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  height: 50px;
+  color: #ffffff;
+  padding: 2px 8px 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.nav-logo:hover {
+  border-color: #ffffff;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.logo-text {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1.1px;
+  line-height: 1;
+}
+
+.logo-smile {
+  width: 62px;
+  height: 8px;
+  border-bottom: 3px solid #ff9900;
+  border-radius: 50%;
+  margin-top: -1px;
+}
+
+.nav-location,
+.nav-lang,
+.nav-account,
+.nav-returns,
+.nav-cart {
+  background: transparent;
+  color: #ffffff;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.nav-location:hover,
+.nav-lang:hover,
+.nav-account:hover,
+.nav-returns:hover,
+.nav-cart:hover {
+  border-color: #ffffff;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.nav-account,
+.nav-returns,
+.location-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pin-icon {
+  margin-right: 4px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.line-1 {
+  font-size: 12px;
+  font-weight: 400;
+  color: #cccccc;
+  line-height: 14px;
+}
+
+.line-2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 15px;
+}
+
+.nav-search {
+  flex: 1;
+  display: flex;
+  height: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #ffffff;
+  margin: 0 4px;
+}
+
+.nav-search:focus-within {
+  outline: 3px solid #f90;
+  outline-offset: -1px;
+}
+
+.search-dropdown {
+  background-color: #e6e6e6;
+  color: #0F1111;
+  border: none;
+  border-right: 1px solid #cdcdcd;
+  padding: 0 8px 0 10px;
+  font-size: 12px;
+  height: 100%;
+  cursor: pointer;
+}
+
+.search-dropdown:hover {
+  background-color: #dadada;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  padding: 0 10px;
+  font-size: 15px;
+  color: #0F1111;
+  height: 100%;
+  outline: none;
+}
+
+.search-btn {
+  width: 45px;
+  height: 100%;
+  background-color: #febd69;
+  color: #111111;
+  border: none;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background-color: #f3a847;
+}
+
+.nav-lang {
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nav-cart {
+  gap: 3px;
+  align-items: flex-end;
+  padding-bottom: 8px;
+}
+
+.cart-icon-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cart-count {
+  color: #ff9900;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 12px;
+  margin-bottom: -3px;
+}
+
+.cart-icon {
+  font-size: 24px;
+  line-height: 22px;
+}
+
+.nav-main {
+  background-color: #0f524a;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.nav-main a {
+  color: #ffffff;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.nav-main a:hover {
+  border-color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-all {
+  font-weight: 700;
+}
+
+/* ================= TOP AD BANNER ================= */
+.top-ad-banner {
+  position: relative;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e7e7e7;
+  min-height: 64px;
+  padding: 8px 90px 8px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ad-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.ad-headline {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #0F1111;
+}
+
+.ad-thumbs {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ad-thumbs img {
+  height: 46px;
+  width: auto;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.brand-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #111111;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.ad-cta {
+  font-size: 13px;
+  line-height: 18px;
+  color: #007185;
+}
+
+.sponsored-tag {
+  position: absolute;
+  right: 14px;
+  top: 6px;
+  font-size: 11px;
+  line-height: 14px;
+  color: #565959;
+}
+
+/* ================= BREADCRUMBS ================= */
+.breadcrumbs {
+  padding: 8px 18px 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #565959;
+}
+
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.breadcrumbs li + li::before {
+  content: "›";
+  margin-right: 6px;
+  color: #565959;
+  font-size: 14px;
+}
+
+.breadcrumbs a {
+  color: #565959;
+}
+
+.breadcrumbs a:hover {
+  color: #C7511F;
+}
