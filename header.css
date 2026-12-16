@@ -1,3 +1,7 @@
+/* =====================================================================
+   header.css  -  page basics + the top of the page
+   ===================================================================== */
+
 *,
 *::before,
 *::after {
@@ -8,9 +12,12 @@
 
 html {
   container-type: scroll-state;
+  scroll-behavior: smooth;
 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
+  min-width: 1040px; /* like the reference: below this width the page scrolls sideways instead of re-flowing */
   font-family: "Amazon Ember", Arial, sans-serif;
   background-color: #ffffff;
   color: #0F1111;
@@ -35,6 +42,12 @@ select {
   font-family: inherit;
 }
 
+img { background-color: #f0f2f2; color: #565959; font-size: 12px; }
+ul, ol { list-style: none; }
+
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 3000; background: #fff; color: #0F1111; padding: 8px 14px; border-radius: 4px; }
+.skip-link:focus { top: 8px; }
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -47,7 +60,7 @@ select {
   border: 0;
 }
 
-/* ================= HEADER (SCROLLS AWAY AFTER ITS ZONE, RETURNS ON SCROLL UP) ================= */
+/*HEADER (SCROLLS AWAY AFTER ITS ZONE, RETURNS ON SCROLL UP) */
 .amazon-header {
   position: sticky;
   top: 0;
@@ -60,7 +73,7 @@ select {
 
 /* Hide after scrolling past the header zone (scrolling down) */
 @container scroll-state(scrolled: bottom) {
-  .amazon-header:not(:focus-within) {
+  .nav-belt:not(:focus-within) {
     translate: 0 -100%;
     transition-delay: 0.12s;
   }
@@ -68,18 +81,19 @@ select {
 
 /* Reappear immediately when scrolling up */
 @container scroll-state(scrolled: top) {
-  .amazon-header {
+  .nav-belt {
     translate: 0 0;
     transition-delay: 0s;
   }
 }
 
 .nav-belt {
-  background-color: #00453e;
+  /* left-to-right gradient sampled from the screenshot: dark green -> brighter green */
+  background: linear-gradient(90deg, #003d32 0%, #04734b 100%);
   height: 60px;
   display: flex;
   align-items: center;
-  padding: 0 11px 0 15px;
+  padding: 0 11px 0 0;
   gap: 8px;
 }
 
@@ -88,10 +102,11 @@ select {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 112px;
+  width: 112px;
+  flex: none;
   height: 50px;
   color: #ffffff;
-  padding: 2px 8px 0;
+  padding: 0;
   border: 1px solid transparent;
   border-radius: 2px;
 }
@@ -216,8 +231,8 @@ select {
 .search-btn {
   width: 45px;
   height: 100%;
-  background-color: #febd69;
-  color: #111111;
+  background-color: #a9176f;
+  color: #ffffff;
   border: none;
   font-size: 17px;
   display: flex;
@@ -227,7 +242,7 @@ select {
 }
 
 .search-btn:hover {
-  background-color: #f3a847;
+  background-color: #8e105c;
 }
 
 .nav-lang {
@@ -250,7 +265,7 @@ select {
 }
 
 .cart-count {
-  color: #ff9900;
+  color: #ffffff;
   font-weight: 700;
   font-size: 15px;
   line-height: 12px;
@@ -263,14 +278,14 @@ select {
 }
 
 .nav-main {
-  background-color: #0f524a;
+  background-color: #085749;
   height: 39px;
   display: flex;
   align-items: center;
   padding: 0 15px;
-  gap: 6px;
   font-size: 14px;
 }
+.nav-main ul { display: flex; gap: 6px; }
 
 .nav-main a {
   color: #ffffff;
@@ -293,7 +308,7 @@ select {
   font-weight: 700;
 }
 
-/* ================= TOP AD BANNER ================= */
+/* TOP AD BANNER */
 .top-ad-banner {
   position: relative;
   background-color: #ffffff;
@@ -363,7 +378,7 @@ select {
   color: #565959;
 }
 
-/* ================= BREADCRUMBS ================= */
+/*BREADCRUMBS */
 .breadcrumbs {
   padding: 8px 18px 4px;
   font-size: 12px;
@@ -393,3 +408,111 @@ select {
 .breadcrumbs a:hover {
   color: #C7511F;
 }
+/* ---- search dropdown: hide the browser's arrow and draw our own small caret ---- */
+.search-select-wrap { position: relative; display: flex; height: 100%; }
+.search-dropdown { appearance: none; -webkit-appearance: none; padding-right: 22px; }
+.select-caret { position: absolute; right: 8px; top: 50%; translate: 0 -50%; font-size: 10px; color: #555; pointer-events: none; }
+.nav-caret { font-size: 10px; color: #cccccc; margin-left: 2px; }
+.lang-code { letter-spacing: 0.2px; }
+.nav-logo svg { display: block; }
+
+/* ---- keyboard users: always show where focus is ---- */
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid #f90; outline-offset: 2px; }
+
+/* ---- fractional stars: --rating:4.1 paints 82% of the stars orange, the rest grey ---- */
+.stars-fill {
+  display: inline-block;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #de7921 calc(var(--rating) / 5 * 100%), #d5d9d9 0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- "Choose your location" popover (native [popover], no JavaScript) ---- */
+.deliver-dialog { margin: auto; border: none; border-radius: 10px; padding: 22px; width: min(380px, 92vw); box-shadow: 0 10px 40px rgba(15,17,17,.35); color: #0F1111; }
+.deliver-dialog::backdrop { background: rgba(15,17,17,.55); }
+.deliver-dialog h2 { font-size: 18px; margin-bottom: 4px; }
+.deliver-dialog p { color: #565959; margin-bottom: 14px; }
+.country-list { border: none; display: grid; gap: 6px; }
+.country-option { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #d5d9d9; border-radius: 6px; cursor: pointer; }
+.country-option:has(:checked) { border-color: #007185; background: #e7f4f5; }
+.country-option:has(:focus-visible) { outline: 3px solid #f90; }
+.dialog-actions { display: flex; gap: 10px; margin-top: 18px; }
+
+/* ---- country name shown everywhere: the checked radio decides which label is visible ---- */
+.country > span { display: none; }
+body:has(#c-il:checked) .c-il,
+body:has(#c-us:checked) .c-us,
+body:has(#c-uk:checked) .c-uk,
+body:has(#c-de:checked) .c-de,
+body:has(#c-ca:checked) .c-ca { display: inline; }
+
+.link-button { background: none; border: none; padding: 0; color: #007185; font-size: inherit; cursor: pointer; text-align: left; }
+.link-button:hover { color: #C7511F; text-decoration: underline; }
+
+.site-footer { background: #232f3e; text-align: center; padding: 14px; }
+.site-footer a { color: #fff; }
+
+/* =====================================================================
+   SMALL SCREENS  (the original was desktop-only)
+   ===================================================================== */
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---- one-to-one tweaks against the reference screenshot ---- */
+.nav-location { padding: 0 6px 0 0; gap: 4px; }
+.search-dropdown { font-size: 13px; min-width: 51px; padding-right: 20px; }
+.select-caret { font-size: 0; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #555; right: 10px; }
+.nav-main { padding-left: 4px; }
+.nav-logo { align-items: flex-start; }
+.nav-logo svg { margin: 0 0 0 -1px; flex: none; }
+.nav-logo { width: 107px; }
+.nav-location { padding-right: 2px; }
+.search-dropdown { color: #555; }
+.nav-main { padding-left: 0; }
+.nav-main a { padding: 0 6.5px; }
+.nav-all { gap: 4px; padding-left: 4px; }
+.nav-all { gap: 2px; }
+
+/* ---- ad banner + breadcrumbs: spacing measured from the reference screenshot ---- */
+.top-ad-banner { justify-content: flex-start; min-height: 0; padding: 1px 90px 1px 25px; }
+.ad-inner { gap: 45px; }
+.ad-headline { font-size: 15px; }
+.ad-thumbs img { height: 53px; }
+.breadcrumbs { padding-top: 30px; }
+
+/* ---- v3: measured from the 1:1 reference (header strip screenshot) ---- */
+.nav-account, .nav-returns, .location-text { align-items: flex-start; }
+.nav-logo { width: 116px; }
+.nav-location { padding-right: 5px; }
+.nav-main { padding-left: 7.5px; }
+.nav-main a { padding: 0 5.8px; }
+.cart-svg { width: 33px; height: 28px; }
+.flag-usa { width: 20px; height: 13px; }
+
+.top-ad-banner { padding: 0; border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; justify-content: flex-start; }
+.ad-inner { width: 100%; gap: 0; }
+.ad-headline { font-size: 14px; margin-left: 8.6%; margin-right: 11%; white-space: nowrap; }
+.ad-thumbs { gap: 0; }
+.ad-thumbs li:nth-child(1) { margin-right: 40px; }
+.ad-thumbs li:nth-child(2) { margin-right: 20px; }
+.ad-thumbs li:nth-child(3) { margin-right: 61px; }
+.ad-cta { margin-left: 48px; }
+.top-ad-banner > .sponsored-tag { position: absolute; top: 100%; right: 7px; margin-top: 4px; font-size: 12px; line-height: 16px; }
+.info-icon { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #767676; color: #fff; font: 700 9px/11px Arial, sans-serif; text-align: center; vertical-align: -1px; }
+.nav-lang, .nav-account, .nav-returns, .nav-cart { padding-left: 4px; padding-right: 4px; }
+.nav-belt { padding-right: 15px; }
+.ad-cta { margin-left: 55px; }
+.nav-account .line-1, .nav-returns .line-1 { color: #ffffff; font-weight: 500; }
+.nav-search { margin: 0 9px 0 7px; }
+.nav-all svg { width: 17px; height: 15px; }
+.cart-svg path { stroke-width: 3.2; }
+
+/* ---- scroll behaviour: only the top bar (logo + search) follows you; the department menu (.nav-main, "All...") scrolls away ----
+   The header wrapper "disappears" for layout (display: contents) so .nav-belt can stick to the page itself. */
+.amazon-header { display: contents; position: static; translate: none; transition: none; will-change: auto; }
+.nav-belt { position: sticky; top: 0; z-index: 1000; color: #ffffff; translate: 0 0; transition: translate 0.25s ease; will-change: translate; }
