@@ -1,3 +1,6 @@
+/* =====================================================================
+   carousels.css  -  the two product rows at the bottom
+   ===================================================================== */
 /*  CAROUSELS  */
 .section-divider {
   border: none;
@@ -11,7 +14,7 @@
 
 .carousel-header {
   display: flex;
-  justify-content: space-between;
+  gap: 8px;
   align-items: baseline;
   margin-bottom: 12px;
 }
@@ -35,12 +38,6 @@
   color: #565959;
 }
 
-.page-indicator {
-  font-size: 13px;
-  line-height: 18px;
-  color: #565959;
-}
-
 .carousel-wrapper {
   position: relative;
   display: flex;
@@ -49,54 +46,24 @@
 
 .carousel-grid {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
+  --per-view: 6;               /* how many cards are visible at once */
+  --gap: 16px;
+  display: flex;
+  gap: var(--gap);
   width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scroll-behavior: smooth;
+  padding-bottom: 8px;
+}
+.product-card {
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  scroll-snap-align: start;
 }
 
-.carousel-arrow {
-  position: absolute;
-  top: 62px;
-  width: 34px;
-  height: 38px;
-  background-color: #ffffff;
-  border: 1px solid #d5d9d9;
-  border-radius: 6px;
-  box-shadow: 0 2px 5px rgba(15, 17, 17, 0.12);
-  font-size: 22px;
-  line-height: 1;
-  color: #0F1111;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 10;
-}
-
-.carousel-arrow:hover {
-  background-color: #f7fafa;
-  border-color: #b7bdbd;
-}
-
-.carousel-arrow:active {
-  background-color: #edf1f1;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
-}
-
-.carousel-arrow:focus-visible {
-  outline: 3px solid #007185;
-  outline-offset: 2px;
-}
-
-.carousel-arrow.left {
-  left: -8px;
-}
-
-.carousel-arrow.right {
-  right: -8px;
-}
-
+.carousel-grid:focus-visible { outline: 3px solid #f90; outline-offset: 2px; }
+.card-rating a { color: #007185; }
 .product-card article {
   display: flex;
   flex-direction: column;
@@ -111,6 +78,7 @@
 }
 
 .card-title {
+  font-weight: 400;
   font-size: 13px;
   line-height: 18px;
   display: -webkit-box;
@@ -220,3 +188,45 @@
 .delivery-text strong {
   color: #0F1111;
 }
+
+/* hover feedback on cards */
+.card-title a { color: inherit; }
+.card-title a:hover { color: #C7511F; text-decoration: underline; }
+
+/* fewer cards per row as the screen gets narrower */
+
+
+
+
+/* ---- Arrow buttons: CSS-only, using the new ::scroll-button() feature (Chrome/Edge 135+).
+        Other browsers simply show a thin scrollbar / swipe, which still works. ---- */
+@supports selector(::scroll-button(left)) {
+  .carousel-wrapper { anchor-scope: --carousel; }
+  .carousel-grid {
+    anchor-name: --carousel;
+    scrollbar-width: none;
+    padding-bottom: 0;
+  }
+  .carousel-grid::scroll-button(left),
+  .carousel-grid::scroll-button(right) {
+    position: fixed;
+    position-anchor: --carousel;
+    top: calc(anchor(top) + 62px);
+    width: 34px;
+    height: 38px;
+    background: #fff;
+    border: 1px solid #d5d9d9;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(15, 17, 17, 0.12);
+    font-size: 22px;
+    color: #0F1111;
+    cursor: pointer;
+    z-index: 10;
+  }
+  .carousel-grid::scroll-button(left)  { content: "\2039" / "Previous page"; left: calc(anchor(left) - 8px); }
+  .carousel-grid::scroll-button(right) { content: "\203A" / "Next page";     right: calc(anchor(right) - 8px); }
+  .carousel-grid::scroll-button(*):hover { background: #f7fafa; }
+  .carousel-grid::scroll-button(*):disabled { opacity: 0; pointer-events: none; }
+  .carousel-grid::scroll-button(*):focus-visible { outline: 3px solid #007185; outline-offset: 2px; }
+}
+
